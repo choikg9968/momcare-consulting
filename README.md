@@ -47,6 +47,18 @@
 - 이미지가 필요하면 `assets/`에 넣고, `date`/`place` 등 기존 필드를 활용해 주세요.
 - 수정 후 커밋·푸시하면 GitHub Pages에 자동 배포됩니다. (서비스 워커는 JSON을 network-first로 받아 즉시 반영)
 
+## 라이브 배포 방법
+
+GitHub Pages는 `gh-pages` 브랜치 루트(`/`)에서 배포됩니다. (피클 GitHub 연결 토큰에 Pages 관리 권한이 없어 Pages API로 `main` 소스를 지정하지 못했고, `gh-pages` 브랜치 푸시로 Pages가 자동 활성화되었습니다.)
+
+```bash
+# main에 커밋·푸시한 뒤, 같은 내용을 gh-pages로도 올리면 배포됩니다
+git push origin main && git push origin main:gh-pages
+```
+
+- 저장소 Settings → Pages → Source를 `Deploy from a branch: main / (root)`로 바꾸시면 이후에는 `git push origin main`만으로 배포됩니다.
+- 배포 후 1분 안에 https://choikg9968.github.io/momcare-consulting/ 에 반영됩니다.
+
 ## 로컬 미리보기
 
 ```bash
