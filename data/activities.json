@@ -1,31 +1,273 @@
 {
-  "categories": ["특강·산모교실", "교육·상담", "병원 활동"],
-  "note": "추가 특강·상담·언론·사진 자료는 data/activities.json에 계속 추가됩니다.",
+  "categories": ["강연 · 교육", "수상 · 경력", "동영상", "Shorts"],
+  "note": "세인트마리여성병원 공식 홈페이지·공지에 확인된 강연·수상 기록과 병원 공식 유튜브(@stmary00) 영상을 모았습니다.",
+  "videoNote": "세인트마리여성병원 공식 유튜브(@stmary00)의 모유수유 교육 영상입니다. 영상 제목·설명에 출연자 이름이 표기되어 있지 않아 구민진 컨설턴트 출연 여부는 확인 중입니다.",
+  "shortsNote": "세인트마리여성병원 공식 유튜브(@stmary00) Shorts — 짧게 보는 모유수유 팁. 출연자 이름은 영상에 표기되어 있지 않습니다.",
   "items": [
     {
-      "id": "lecture-2025-06-suwon-moms-story",
-      "date": "2025.06",
-      "category": "특강·산모교실",
-      "title": "수원 맘스스토리 산모교실 전문가 특강",
-      "subtitle": "주제: 「모유수유, 진실 혹은 거짓」",
-      "place": "AK플라자 수원 6층 AK아트홀",
-      "affiliation": "세인트마리여성병원 모유수유 전문가",
-      "summary": "산모 70여 명 대상 60분 모유수유 핵심 오해 바로잡기 강의 및 실시간 Q&A 진행 (가슴 크기·함몰유두·젖몸살·약물·식단·단유)",
+      "id": "lecture-2026-03-18-momsstory",
+      "date": "2026.03.18",
+      "category": "강연 · 교육",
+      "title": "3월 맘스스토리 산모교실 모유수유 강연 후기",
+      "subtitle": "주제: 모유수유와 산모 영양 — 먹어도 되는 음식 기준",
+      "place": "맘스스토리 산모교실",
+      "affiliation": "세인트마리여성병원 모유수유전담 구민진",
+      "summary": "모유수유와 음식에 관한 기준을 명확하게 나눠 안내한 강의. 산모님들로부터 ‘유익한 강의였어요’, ‘모유수유에 대해 자신감이 생겼어요’라는 반응을 얻었습니다.",
       "link": {
-        "label": "후기 원문 보기",
+        "label": "세인트마리 진행후기 보기",
+        "url": "https://saintmary.kr/index.php?idx=c68b154544126d/c68b15635412e2#view=69ba3c5c69a58z"
+      }
+    },
+    {
+      "id": "lecture-2025-06-27-suwon-momsstory",
+      "date": "2025.06.27",
+      "category": "강연 · 교육",
+      "title": "수원 맘스스토리 산모교실 「모유수유, 진실 혹은 거짓」 특강",
+      "subtitle": "주제: 모유수유, 진실 혹은 거짓",
+      "place": "AK플라자 수원 6층 AK아트홀",
+      "affiliation": "세인트마리여성병원 모유수유전문가 구민진",
+      "summary": "2025.06.24 진행된 산모교실에서 산모 70여 명을 대상으로 가슴 크기·함몰유두·젖몸살·약물·식단·단유 등 모유수유에 관한 오해를 바로잡는 강의와 질의응답을 진행했습니다.",
+      "link": {
+        "label": "수강 후기 블로그 보기",
         "url": "https://m.blog.naver.com/PostView.naver?blogId=zlak12345&logNo=223913499866"
       }
     },
     {
-      "id": "hospital-saintmary-activity",
-      "date": "임상·교육 활동",
-      "category": "병원 활동",
-      "title": "세인트마리여성병원 모유수유 전문가 활동",
-      "subtitle": "",
+      "id": "lecture-2025-05-22-breastfeeding",
+      "date": "2025.05.22",
+      "category": "강연 · 교육",
+      "title": "5월 모유수유 교육 진행후기",
+      "subtitle": "세인트마리여성병원 매월 정규 모유수유 교육",
+      "place": "세인트마리여성병원",
+      "affiliation": "세인트마리여성병원 모유수유전담 구민진",
+      "summary": "산모님들과 둘러앉아 유방조끼와 아기인형을 직접 활용해 물리는 방법부터 수유자세까지 세세하게 실습 중심으로 진행한 강의입니다. (참석 8명)",
+      "link": {
+        "label": "세인트마리 진행후기 보기",
+        "url": "https://saintmary.kr/index.php?idx=c68b154544126d/c68b15635412e2#view=68f9f2e6df13az"
+      }
+    },
+    {
+      "id": "lecture-2025-03-21-breastfeeding",
+      "date": "2025.03.21",
+      "category": "강연 · 교육",
+      "title": "3월 모유수유 강의 진행후기",
+      "subtitle": "세인트마리여성병원 매월 정규 모유수유 교육",
+      "place": "세인트마리여성병원",
+      "affiliation": "세인트마리여성병원 모유수유전담 구민진",
+      "summary": "유방조끼·수유쿠션·아기인형·발받침을 직접 사용해 아기에게 물리는 방법을 하나하나 짚어준 실습 중심의 이론·실습 강의입니다.",
+      "link": {
+        "label": "세인트마리 진행후기 보기",
+        "url": "https://saintmary.kr/index.php?idx=c68b154544126d/c68b15635412e2#view=68f9f2e6ddaadz"
+      }
+    },
+    {
+      "id": "lecture-2024-08-27-momsstory",
+      "date": "2024.08.27",
+      "category": "강연 · 교육",
+      "title": "맘스스토리 모유수유, 쉽게 성공할 수 있어요! 진행후기",
+      "subtitle": "주제: 모유수유, 쉽게 성공할 수 있어요!",
+      "place": "맘스스토리 산모교실",
+      "affiliation": "세인트마리여성병원 모유수유전담 구민진",
+      "summary": "실제 모유수유하는 엄마와 아기의 영상·사진을 함께 보며 더 자세하게 전한 맘스스토리 산모교실 강의 후기입니다.",
+      "link": {
+        "label": "세인트마리 진행후기 보기",
+        "url": "https://saintmary.kr/index.php?idx=c68b154544126d/c68b15635412e2#view=68f9f2e6d8795z"
+      }
+    },
+    {
+      "id": "career-saintmary-breastfeeding",
+      "date": "현재",
+      "category": "수상 · 경력",
+      "title": "세인트마리여성병원 모유수유 전담",
+      "subtitle": "신생아실 모유수유전문가 · 간호사(RN) · 국제인증 모유수유전문가(IBCLC)",
       "place": "",
-      "affiliation": "",
-      "summary": "임산부 및 산모 대상 모유수유 자세·방법 지도 및 수유 고민 상담 활동 (상세 활동 기록·사진 순차 업데이트 예정)",
+      "affiliation": "세인트마리여성병원",
+      "summary": "매월 정규 「모유수유 교육」, 맘스스토리 산모교실 모유수유 특강, 임산부를 위한 무료특강(모유수유 교육)을 진행해 왔습니다. (2026년 8월 공지부터는 강사 표기가 ‘조리원 모유수유전담 팀장’으로만 적혀 있습니다.)",
       "link": null
+    },
+    {
+      "id": "award-friendly-staff-3x",
+      "date": "2026.03.03",
+      "category": "수상 · 경력",
+      "title": "이달의 친절직원 3회 선정",
+      "subtitle": "세인트마리여성병원 「이달의 친절직원」 — 모유수유전담 구민진",
+      "place": "",
+      "affiliation": "세인트마리여성병원",
+      "summary": "2025.06 · 2025.09 · 2026.03 세 차례 선정되었습니다. (2026년 3월 공지는 2026년 2월분 선정)",
+      "link": {
+        "label": "2026년 3월 선정 공지 보기",
+        "url": "https://saintmary.kr/index.php?idx=c68b154544126d/c68b15635412e2#view=69a62976a9913z"
+      }
+    },
+
+    {
+      "id": "video-cXskLYMTSSQ",
+      "date": "2024.08.30",
+      "category": "동영상",
+      "youtubeId": "cXskLYMTSSQ",
+      "title": "유방 셀프 마사지 방법",
+      "subtitle": "모유수유 Q&A · 젖량 늘리기",
+      "views": "3.9만 회",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "유튜브에서 보기",
+        "url": "https://www.youtube.com/watch?v=cXskLYMTSSQ"
+      }
+    },
+    {
+      "id": "video-FXgiZkrx40c",
+      "date": "2026.04.10",
+      "category": "동영상",
+      "youtubeId": "FXgiZkrx40c",
+      "title": "모유수유 자세는 이렇게 하면 편합니다",
+      "subtitle": "모유수유 자세의 중요성과 방법",
+      "views": "1.3만 회",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "유튜브에서 보기",
+        "url": "https://www.youtube.com/watch?v=FXgiZkrx40c"
+      }
+    },
+    {
+      "id": "video-fUldNFe5IlE",
+      "date": "2026.03.13",
+      "category": "동영상",
+      "youtubeId": "fUldNFe5IlE",
+      "title": "유두보호기를 잘 이용하는 방법",
+      "subtitle": "유두보호기 사용법",
+      "views": "4,162회",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "유튜브에서 보기",
+        "url": "https://www.youtube.com/watch?v=fUldNFe5IlE"
+      }
+    },
+    {
+      "id": "video-YBJoNKid4YM",
+      "date": "2026.02.13",
+      "category": "동영상",
+      "youtubeId": "YBJoNKid4YM",
+      "title": "함몰인데..모유수유 가능할 까요?",
+      "subtitle": "함몰유두 수유 가능 여부",
+      "views": "3,448회",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "유튜브에서 보기",
+        "url": "https://www.youtube.com/watch?v=YBJoNKid4YM"
+      }
+    },
+    {
+      "id": "video-TJIcG-OHme0",
+      "date": "2026.05.01",
+      "category": "동영상",
+      "youtubeId": "TJIcG-OHme0",
+      "title": "수유쿠션 이렇게 사용해보세요!",
+      "subtitle": "수유쿠션 활용법",
+      "views": "2,996회",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "유튜브에서 보기",
+        "url": "https://www.youtube.com/watch?v=TJIcG-OHme0"
+      }
+    },
+    {
+      "id": "video-9z9k13FmGp4",
+      "date": "2024.09.13",
+      "category": "동영상",
+      "youtubeId": "9z9k13FmGp4",
+      "title": "모유수유하는데..매운음식? 술? 먹겠다고요!?",
+      "subtitle": "수유 중 식단·술에 대한 오해",
+      "views": "2,982회",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "유튜브에서 보기",
+        "url": "https://www.youtube.com/watch?v=9z9k13FmGp4"
+      }
+    },
+
+    {
+      "id": "short-9jhO7mwJ3TA",
+      "date": "2026.08.31",
+      "category": "Shorts",
+      "youtubeId": "9jhO7mwJ3TA",
+      "title": "엄마 아빠를 위한 모유수유 강의~!",
+      "subtitle": "모유수유 교육 현장",
+      "views": "1,195회",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "Shorts에서 보기",
+        "url": "https://www.youtube.com/shorts/9jhO7mwJ3TA"
+      }
+    },
+    {
+      "id": "short-WHte-f2pM_o",
+      "date": "",
+      "category": "Shorts",
+      "youtubeId": "WHte-f2pM_o",
+      "title": "맘스스토리 산모교실",
+      "subtitle": "강의 현장 스케치",
+      "views": "",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "Shorts에서 보기",
+        "url": "https://www.youtube.com/shorts/WHte-f2pM_o"
+      }
+    },
+    {
+      "id": "short-Twt2YW5v4Uo",
+      "date": "",
+      "category": "Shorts",
+      "youtubeId": "Twt2YW5v4Uo",
+      "title": "산후조리원 모유수유교육",
+      "subtitle": "세인트마리산후조리원",
+      "views": "",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "Shorts에서 보기",
+        "url": "https://www.youtube.com/shorts/Twt2YW5v4Uo"
+      }
+    },
+    {
+      "id": "short-tgAlZxsctlY",
+      "date": "",
+      "category": "Shorts",
+      "youtubeId": "tgAlZxsctlY",
+      "title": "출산 후 생긴 젖몸살 악화되지 않으려면?",
+      "subtitle": "젖몸살 관리",
+      "views": "",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "Shorts에서 보기",
+        "url": "https://www.youtube.com/shorts/tgAlZxsctlY"
+      }
+    },
+    {
+      "id": "short-1Nn7px_C_Ag",
+      "date": "",
+      "category": "Shorts",
+      "youtubeId": "1Nn7px_C_Ag",
+      "title": "모유수유 언제까지 하나요?",
+      "subtitle": "수유 기간",
+      "views": "",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "Shorts에서 보기",
+        "url": "https://www.youtube.com/shorts/1Nn7px_C_Ag"
+      }
+    },
+    {
+      "id": "short-A_lEubs8hOc",
+      "date": "",
+      "category": "Shorts",
+      "youtubeId": "A_lEubs8hOc",
+      "title": "모유수유하면 살 빠지는 이유?",
+      "subtitle": "산후 체중 관리",
+      "views": "",
+      "flag": "참고 영상 · 출연 확인 중",
+      "link": {
+        "label": "Shorts에서 보기",
+        "url": "https://www.youtube.com/shorts/A_lEubs8hOc"
+      }
     }
   ]
 }

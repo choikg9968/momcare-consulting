@@ -2,9 +2,9 @@
    맘케어컨설팅 — Service Worker
    - 정적 자산: cache-first (+ 런타임 캐시)
    - HTML(navigation) / data/*.json: network-first → 오프라인 시 캐시 fallback
-     (data/activities.json에 새 활동을 추가하면 즉시 반영되도록)
+     (activities.json · reviews.json · faq.json에 새 항목을 추가하면 즉시 반영되도록)
    ========================================================================== */
-const VERSION = 'momcare-v1.1.0';
+const VERSION = 'momcare-v1.2.0';
 const CACHE = 'momcare-static-' + VERSION;
 const FONT_CACHE = 'momcare-fonts-v1';
 
@@ -14,6 +14,7 @@ const CORE = [
   './css/style.css',
   './js/app.js',
   './data/activities.json',
+  './data/reviews.json',
   './data/faq.json',
   './manifest.webmanifest',
   './assets/logo-icon.png',

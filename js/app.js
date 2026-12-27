@@ -132,14 +132,19 @@
   }
 
   /* ==========================================================================
-     활동 내용 아카이브
+     활동 내용 아카이브 — 강연·교육 / 수상·경력 / 동영상 / Shorts
      ========================================================================== */
   var activityFilters = $('#activity-filters');
   var activityList = $('#activity-list');
   var activitiesNote = $('#activities-note');
   var activityItems = [];
-  var activityCats = ['특강·산모교실', '교육·상담', '병원 활동'];
+  var activityCats = ['강연 · 교육', '수상 · 경력', '동영상', 'Shorts'];
   var activeActivity = '전체';
+  var VIDEO_CAT = '동영상';
+  var SHORTS_CAT = 'Shorts';
+  var activityVideoNote = '';
+  var activityShortsNote = '';
+  var MEDIA_FLAG_DEFAULT = '참고 영상 · 출연 확인 중';
 
   function renderActivityChips() {
     if (!activityFilters) return;
@@ -149,6 +154,7 @@
       activityFilters.append(el('button', {
         class: 'chip',
         type: 'button',
+        'data-category': cat,
         'aria-pressed': cat === activeActivity ? 'true' : 'false',
         onclick: function () {
           if (activeActivity === cat) return;
@@ -187,11 +193,102 @@
     return el('article', { class: 'activity-card' }, children);
   }
 
+  function mediaThumbUrl(item, variant) {
+    if (!item.youtubeId) return '';
+    // Official YouTube thumbnail hosts only (i.ytimg.com) — no re-uploaded files.
+    return variant === 'short'
+      ? 'https://i.ytimg.com/vi/' + item.youtubeId + '/oar2.jpg'
+      : 'https://i.ytimg.com/vi/' + item.youtubeId + '/hq720.jpg';
+  }
+
+  function buildMediaImage(item, variant, alt) {
+    var fallback = 'https://i.ytimg.com/vi/' + item.youtubeId + '/hqdefault.jpg';
+    return el('img', {
+      src: mediaThumbUrl(item, variant),
+      alt: alt,
+      width: variant === 'short' ? 1080 : 1280,
+      height: variant === 'short' ? 1920 : 720,
+      loading: 'lazy',
+      decoding: 'async',
+      'data-ytid': item.youtubeId,
+      onerror: function () {
+        if (this.dataset.fallback === '1') return;
+        this.dataset.fallback = '1';
+        this.src = fallback;
+      }
+    });
+  }
+
+  function buildVideoCard(item) {
+    var url = (item.link && item.link.url) || ('https://www.youtube.com/watch?v=' + item.youtubeId);
+    var flag = item.flag || MEDIA_FLAG_DEFAULT;
+    var metaBits = [];
+    if (item.date) metaBits.push(el('span', { text: item.date }));
+    if (item.views) metaBits.push(el('span', { text: '조회 ' + item.views }));
+
+    var thumb = el('a', {
+      class: 'media-thumb video-thumb',
+      href: url,
+      target: '_blank',
+      rel: 'noopener',
+      'aria-label': item.title + ' — 유튜브에서 보기'
+    }, [
+      buildMediaImage(item, 'video', item.title + ' 영상 썸네일'),
+      el('span', { class: 'media-flag-badge', text: flag }),
+      el('span', { class: 'media-play', 'aria-hidden': 'true' }, [svgIcon('i-play')])
+    ]);
+
+    var body = el('div', { class: 'media-body' }, [
+      metaBits.length ? el('div', { class: 'media-meta' }, metaBits) : null,
+      el('h3', { class: 'media-title' }, [
+        el('a', { href: url, target: '_blank', rel: 'noopener', text: item.title || '' })
+      ]),
+      item.subtitle ? el('p', { class: 'media-sub', text: item.subtitle }) : null
+    ]);
+
+    return el('article', { class: 'media-card video-card', 'data-ytid': item.youtubeId }, [thumb, body]);
+  }
+
+  function buildShortCard(item) {
+    var url = (item.link && item.link.url) || ('https://www.youtube.com/shorts/' + item.youtubeId);
+    var flag = item.flag || MEDIA_FLAG_DEFAULT;
+    var thumb = el('a', {
+      class: 'media-thumb short-thumb',
+      href: url,
+      target: '_blank',
+      rel: 'noopener',
+      'aria-label': item.title + ' — YouTube Shorts에서 보기'
+    }, [
+      buildMediaImage(item, 'short', item.title + ' Shorts 썸네일'),
+      el('span', { class: 'short-badge' }, [svgIcon('i-shorts'), 'Shorts']),
+      el('span', { class: 'media-play media-play--sm', 'aria-hidden': 'true' }, [svgIcon('i-play')])
+    ]);
+
+    return el('article', { class: 'short-card', 'data-ytid': item.youtubeId }, [
+      thumb,
+      el('h3', { class: 'short-title' }, [
+        el('a', { href: url, target: '_blank', rel: 'noopener', text: item.title || '' })
+      ]),
+      el('span', { class: 'media-flag media-flag--sm', text: flag })
+    ]);
+  }
+
+  function buildArchiveSubhead(title, desc) {
+    return el('div', { class: 'archive-subhead' }, [
+      el('h3', { text: title }),
+      desc ? el('p', { text: desc }) : null
+    ]);
+  }
+
+  function isMediaCategory(cat) {
+    return cat === VIDEO_CAT || cat === SHORTS_CAT;
+  }
+
   function renderActivities() {
     if (!activityList) return;
     activityList.replaceChildren();
     var filtered = activeActivity === '전체'
-      ? activityItems
+      ? activityItems.slice()
       : activityItems.filter(function (i) { return i.category === activeActivity; });
 
     if (!filtered.length) {
@@ -201,9 +298,26 @@
       ]));
       return;
     }
-    filtered.forEach(function (item) {
-      activityList.append(buildActivityCard(item));
-    });
+
+    var cards = filtered.filter(function (i) { return !isMediaCategory(i.category); });
+    var videos = filtered.filter(function (i) { return i.category === VIDEO_CAT; });
+    var shorts = filtered.filter(function (i) { return i.category === SHORTS_CAT; });
+
+    cards.forEach(function (item) { activityList.append(buildActivityCard(item)); });
+
+    if (videos.length) {
+      activityList.append(buildArchiveSubhead('유튜브 · 모유수유 영상', activityVideoNote));
+      var videoGrid = el('div', { class: 'video-grid' });
+      videos.forEach(function (item) { videoGrid.append(buildVideoCard(item)); });
+      activityList.append(videoGrid);
+    }
+
+    if (shorts.length) {
+      activityList.append(buildArchiveSubhead('Shorts · 짧은 모유수유 팁', activityShortsNote));
+      var shortsGrid = el('div', { class: 'shorts-grid' });
+      shorts.forEach(function (item) { shortsGrid.append(buildShortCard(item)); });
+      activityList.append(shortsGrid);
+    }
   }
 
   function initActivities() {
@@ -214,8 +328,10 @@
       activityItems.forEach(function (item) {
         if (item.category && cats.indexOf(item.category) === -1) cats.push(item.category);
       });
-      if (!cats.length) cats = ['특강·산모교실', '교육·상담', '병원 활동'];
+      if (!cats.length) cats = ['강연 · 교육', '수상 · 경력', '동영상', 'Shorts'];
       activityCats = cats;
+      activityVideoNote = data.videoNote || '';
+      activityShortsNote = data.shortsNote || '';
       if (data.note && activitiesNote) activitiesNote.textContent = data.note;
       renderActivityChips();
       renderActivities();
@@ -223,6 +339,67 @@
       renderActivityChips();
       activityList.replaceChildren(el('div', { class: 'empty-state' }, [
         el('strong', { text: '활동 내용을 불러오지 못했습니다' }),
+        el('span', { text: '전화·문자로 문의해 주시면 안내해 드립니다.' })
+      ]));
+    });
+  }
+
+  /* ==========================================================================
+     산모 후기
+     ========================================================================== */
+  var reviewList = $('#review-list');
+  var reviewNote = $('#reviews-note');
+  var reviewCta = $('#review-cta');
+
+  function dotDate(iso) {
+    return String(iso || '').replace(/-/g, '.');
+  }
+
+  function buildReviewCard(item) {
+    var children = [];
+    children.push(el('div', { class: 'review-top' }, [
+      el('span', { class: 'review-source', text: item.source || '산모 후기' }),
+      el('span', { class: 'review-date', text: dotDate(item.date) })
+    ]));
+    if (item.title) children.push(el('h3', { class: 'review-title', text: item.title }));
+    children.push(el('blockquote', { class: 'review-quote' }, [
+      el('span', { class: 'review-mark', 'aria-hidden': 'true' }, [svgIcon('i-quote')]),
+      el('p', { text: item.quote || '' })
+    ]));
+    if (item.author) children.push(el('p', { class: 'review-author', text: item.author }));
+    if (item.url) {
+      children.push(el('a', {
+        class: 'review-link',
+        href: item.url,
+        target: '_blank',
+        rel: 'noopener'
+      }, [item.linkLabel || '원문 보기', svgIcon('i-external')]));
+    }
+    return el('article', { class: 'review-card review-card--' + (item.sourceType || 'link') }, children);
+  }
+
+  function initReviews() {
+    if (!reviewList) return;
+    fetchJSON('./data/reviews.json').then(function (data) {
+      var items = Array.isArray(data.items) ? data.items : [];
+      if (data.note && reviewNote) reviewNote.textContent = data.note;
+      if (data.cta && reviewCta) {
+        reviewCta.setAttribute('href', data.cta.href || ('sms:' + PHONE_TEL));
+        var label = $('span', reviewCta);
+        if (label && data.cta.label) label.textContent = data.cta.label;
+      }
+      reviewList.replaceChildren();
+      if (!items.length) {
+        reviewList.append(el('div', { class: 'empty-state' }, [
+          el('strong', { text: '산모 후기를 준비하고 있습니다' }),
+          el('span', { text: '공개 후기가 등록되면 이곳에 표시됩니다.' })
+        ]));
+        return;
+      }
+      items.forEach(function (item) { reviewList.append(buildReviewCard(item)); });
+    }).catch(function () {
+      reviewList.replaceChildren(el('div', { class: 'empty-state' }, [
+        el('strong', { text: '산모 후기를 불러오지 못했습니다' }),
         el('span', { text: '전화·문자로 문의해 주시면 안내해 드립니다.' })
       ]));
     });
@@ -374,7 +551,7 @@
     if (day) lines.push('· 희망 요일: ' + day);
     if (time) lines.push('· 희망 시간: ' + time);
     lines.push('');
-    lines.push('안녕하세요, 구민진 간호사님. 예약 가능한 일정을 문의드립니다. 감사합니다.');
+    lines.push('안녕하세요, 구민진 컨설턴트님. 예약 가능한 일정을 문의드립니다. 감사합니다.');
     return lines.join('\n');
   }
 
@@ -414,6 +591,68 @@
         showToast(ok ? '주소가 복사되었습니다' : '복사에 실패했습니다. 길게 눌러 직접 복사해 주세요');
       });
     });
+  }
+
+  /* ==========================================================================
+     오시는 길 — OpenStreetMap 파스텔 미니 지도 (Leaflet)
+     분당차여성병원 · 경기도 성남시 분당구 야탑로 65번길 16
+     ========================================================================== */
+  var MAP_LAT = 37.4109829;
+  var MAP_LNG = 127.1263496;
+
+  function initMiniMap() {
+    var mapEl = $('#mini-map');
+    var mapBox = $('#map-box');
+    if (!mapEl) return;
+    if (!window.L) {
+      if (mapBox) mapBox.classList.add('is-fallback');
+      return;
+    }
+    try {
+      var L = window.L;
+      var map = L.map(mapEl, {
+        scrollWheelZoom: false,
+        zoomControl: true,
+        attributionControl: true
+      }).setView([MAP_LAT, MAP_LNG], 16);
+
+      // Official OpenStreetMap tiles (keyless) + CSS pastel filter in style.css
+      // — CartoDB Voyager now returns an "API KEY REQUIRED" placeholder without a key.
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+      }).addTo(map);
+
+      var pinHtml = '<span class="mc-marker-pin"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#FFFFFF"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="#5E2C12"/></svg></span>';
+      var icon = L.divIcon({
+        className: 'mc-marker',
+        html: pinHtml,
+        iconSize: [38, 44],
+        iconAnchor: [19, 42],
+        popupAnchor: [0, -40]
+      });
+
+      var marker = L.marker([MAP_LAT, MAP_LNG], {
+        icon: icon,
+        title: '맘케어컨설팅 · 분당차여성병원 6F',
+        alt: '맘케어컨설팅 · 분당차여성병원 6F',
+        keyboard: true
+      }).addTo(map);
+
+      marker.bindPopup('<strong>맘케어컨설팅</strong> · 분당차여성병원 6F', {
+        closeButton: false,
+        autoClose: false,
+        closeOnClick: false,
+        autoPan: false
+      });
+      marker.openPopup();
+
+      window.setTimeout(function () { map.invalidateSize(); }, 300);
+      window.setTimeout(function () { map.invalidateSize(); }, 1200);
+    } catch (err) {
+      if (mapBox) mapBox.classList.add('is-fallback');
+      console.warn('Mini map init failed:', err);
+    }
   }
 
   /* ==========================================================================
@@ -487,5 +726,7 @@
 
   /* ---------- init ---------- */
   initActivities();
+  initReviews();
   initFaq();
+  initMiniMap();
 })();
