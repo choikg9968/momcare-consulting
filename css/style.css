@@ -682,120 +682,144 @@ ol, ul {
 }
 
 /* ==========================================================================
-   Compare (전문성)
+   Compare (전문성) — 한 장으로 압축한 3열 비교표 (v1.2.5)
    ========================================================================== */
-.compare-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(16px, 2.4vw, 26px);
-  align-items: stretch;
-  max-width: 980px;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.compare-wrap {
+  max-width: 760px;
   margin-inline: auto;
 }
 
-.compare-card {
-  position: relative;
-  padding: clamp(22px, 3vw, 34px);
-  border-radius: 26px;
-}
-
-.compare-card--general {
-  background: #EFE3D2;
-  border: 1px solid rgba(107, 91, 82, 0.14);
-  color: var(--muted);
-}
-
-.compare-card--momcare {
+.compare-table-card {
+  overflow: hidden;
   background: var(--ivory);
-  border: 2px solid var(--terracotta);
-  box-shadow: 0 24px 52px rgba(158, 75, 32, 0.16);
-  color: var(--ink);
+  border: 1.5px solid rgba(158, 75, 32, 0.22);
+  border-radius: 24px;
+  box-shadow: 0 18px 44px rgba(94, 44, 18, 0.10);
 }
 
-.compare-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
 }
 
-.compare-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(107, 91, 82, 0.14);
-  color: var(--muted);
-  font-size: 0.8rem;
+.compare-col--item {
+  width: 20%;
+}
+
+.compare-col--general {
+  width: 36%;
+}
+
+.compare-col--momcare {
+  width: 44%;
+}
+
+.compare-table th,
+.compare-table td {
+  text-align: left;
+  vertical-align: middle;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 헤더 행 */
+.compare-th {
+  padding: 14px 16px;
+  border-bottom: 1.5px solid rgba(158, 75, 32, 0.16);
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-.compare-tag .icon {
-  width: 15px;
-  height: 15px;
+.compare-th--item {
+  background: #FBF4EA;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
 }
 
-.compare-tag--brand {
-  background: var(--terracotta);
+.compare-th--general {
+  background: var(--linen);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.compare-th--momcare {
+  background: var(--espresso);
+  border-bottom-color: var(--espresso);
   color: #fff;
 }
 
-.compare-head h3 {
-  font-size: clamp(1.14rem, 1.9vw, 1.42rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-  color: inherit;
+.compare-th-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.compare-card--momcare .compare-head h3 {
-  color: var(--espresso);
+.compare-th-brand .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--peach);
 }
 
-.compare-list {
-  margin-top: 16px;
-}
-
-.compare-row {
-  padding: 14px 0;
-  border-top: 1px dashed rgba(107, 91, 82, 0.28);
-}
-
-.compare-card--momcare .compare-row {
-  border-top-color: var(--line);
-}
-
-.compare-row dt {
-  margin-bottom: 4px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-
-.compare-card--momcare .compare-row dt {
+/* 행 제목 */
+.compare-rowhead {
+  padding: 13px 10px 13px 16px;
+  background: #FBF4EA;
   color: var(--terracotta);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
 }
 
-.compare-row dd {
+/* 값 셀 */
+.compare-td {
+  padding: 13px 16px;
+  line-height: 1.45;
+}
+
+.compare-td--general {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.compare-td--momcare {
+  background: #FFF8F0;
+  color: var(--espresso);
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.compare-table tbody tr + tr > * {
+  border-top: 1px solid rgba(158, 75, 32, 0.12);
+}
+
+.compare-yes {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-size: clamp(0.97rem, 1.3vw, 1.04rem);
-  font-weight: 600;
-  line-height: 1.5;
+  gap: 5px;
 }
 
-.compare-card--momcare .compare-row dd {
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.compare-row dd .icon-check {
-  width: 18px;
-  height: 18px;
+.compare-yes .icon-check {
+  width: 16px;
+  height: 16px;
   margin-top: 3px;
   color: var(--terracotta);
 }
@@ -2651,10 +2675,97 @@ ol, ul {
 }
 
 @media (max-width: 760px) {
-  .compare-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .compare-table-card {
+    border-radius: 20px;
   }
 
+  .compare-th {
+    padding: 12px 12px;
+    font-size: 0.95rem;
+  }
+
+  .compare-th--item {
+    padding-left: 14px;
+    font-size: 0.78rem;
+  }
+
+  .compare-rowhead {
+    padding: 12px 8px 12px 14px;
+    font-size: 0.82rem;
+  }
+
+  .compare-td {
+    padding: 12px 12px;
+  }
+
+  .compare-td--general {
+    font-size: 0.88rem;
+  }
+
+  .compare-td--momcare {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .compare-col--item {
+    width: 20%;
+  }
+
+  .compare-col--general {
+    width: 35%;
+  }
+
+  .compare-col--momcare {
+    width: 45%;
+  }
+
+  .compare-th {
+    padding: 11px 8px;
+    font-size: 0.88rem;
+  }
+
+  .compare-th--item {
+    padding-left: 10px;
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+  }
+
+  .compare-th-brand {
+    gap: 3px;
+  }
+
+  .compare-th-brand .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .compare-rowhead {
+    padding: 11px 5px 11px 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0;
+  }
+
+  .compare-td {
+    padding: 11px 7px;
+  }
+
+  .compare-td--general {
+    font-size: 0.82rem;
+  }
+
+  .compare-td--momcare {
+    font-size: 0.84rem;
+  }
+
+  .compare-yes {
+    gap: 3px;
+  }
+
+  .compare-yes .icon-check {
+    width: 14px;
+    height: 14px;
+  }
 }
 
 @media (max-width: 520px) {
