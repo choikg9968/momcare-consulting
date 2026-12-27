@@ -28,6 +28,11 @@
 
 ## 변경 이력
 
+- **v1.2.4 (2026-12-27) — 소개 로고 카드 IBCLC 배지·테두리 제거**
+  - 전문가 소개 `.logo-card`: 하단 경계 `IBCLC` 배지(`.logo-card-badge`) 삭제, 카드 테두리(`border`)·바깥 그림자(`box-shadow`) 제거 → 리넨 배경 위 매끄러운 둥근 모서리(18px)만 남김
+  - 배지가 걸쳐 있던 만큼 과했던 캡션 위 여백 정리(`.logo-caption` margin-top 0, `.about-visual` gap 18px)
+  - `css/style.css?v=1.2.4` · `js/app.js?v=1.2.4` · 자산 URL `?v=1.2.4`, Service Worker `momcare-v1.2.4`
+
 - **v1.2.3 (2026-12-27) — 로즈골드 포일 로고로 전체 교체 · 모바일 캐시 갱신 강화**
   - 새 로즈골드/코퍼 포일 로고 원본(`1955…jpg`, 1408×768)에서 자산 파생
     - `assets/logo-lockup-full.jpg` (960×520, 원본 리넨 질감·비율 그대로) — 전문가 소개 섹션 카드
