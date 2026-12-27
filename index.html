@@ -114,12 +114,12 @@
 
       <nav class="site-nav" id="primary-nav" aria-label="주요 메뉴">
         <ul class="nav-list">
-          <li><a href="#expertise">전문성</a></li>
-          <li><a href="#programs">프로그램</a></li>
-          <li><a href="#activities">활동내용</a></li>
+          <li><a href="#about">전문가</a></li>
           <li><a href="#reviews">산모 후기</a></li>
-          <li><a href="#faq">모유수유 Q&amp;A</a></li>
-          <li><a href="#booking">예약·오시는길</a></li>
+          <li><a href="#programs">프로그램</a></li>
+          <li><a href="#activities">활동</a></li>
+          <li><a href="#faq">Q&amp;A</a></li>
+          <li><a href="#booking">오시는 길</a></li>
         </ul>
       </nav>
 
@@ -189,8 +189,114 @@
       </div>
     </section>
 
+    <!-- ============ ABOUT ============ -->
+    <section class="section section--white about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="crest" aria-hidden="true">
+            <div class="crest-ring"></div>
+            <img class="crest-mark" src="./assets/logo-icon.png" alt="" width="311" height="412">
+            <span class="crest-ribbon">IBCLC</span>
+          </div>
+          <p class="crest-caption">
+            <strong class="crest-caption-title">맘케어컨설팅 로고의 의미</strong>
+            엄마(M)가 아기를 품에 안고 수유하는 곡선에 ‘엄마 케어 · 엄마 마음케어’(C)의 마음을 담고, 함께 자라는 새싹으로 엄마와 아기의 건강한 시작을 그렸습니다.
+          </p>
+        </div>
+
+        <div class="about-body">
+          <p class="eyebrow">전문가 소개</p>
+          <h2 id="about-title">구민진 컨설턴트 <span class="about-ibclc">· IBCLC</span></h2>
+          <p class="about-role">간호사(RN) · 국제인증 모유수유전문가(IBCLC)</p>
+
+          <ul class="cred-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>간호사 면허 보유</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>국제인증 모유수유전문가(IBCLC)</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>세인트마리여성병원 모유수유 전문가 활동</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>산모교실 특강 강사</li>
+          </ul>
+
+          <blockquote class="philosophy">
+            <svg class="icon philosophy-mark" aria-hidden="true"><use href="#i-quote"></use></svg>
+            <p>“내가 행복해야 아이도 행복하다”</p>
+          </blockquote>
+
+          <p class="about-text">간호사로서의 임상 경험과 국제 인증(IBCLC) 전문성을 바탕으로, 산모의 유방 상태와 아기의 수유 구조를 함께 살피고 1:1로 직접 케어합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS (산모 후기) ============ -->
+    <section class="section section--cream reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">산모 후기</p>
+          <h2 id="reviews-title">산모님이 남겨주신 이야기</h2>
+          <p class="section-lead">세인트마리여성병원 칭찬 게시판과 공개 블로그에 남겨진 실제 후기를 출처와 함께 모았습니다.</p>
+        </header>
+
+        <div class="review-grid" id="review-list" aria-live="polite">
+          <p class="list-status">산모 후기를 불러오는 중입니다…</p>
+        </div>
+
+        <div class="review-foot">
+          <p class="review-note" id="reviews-note">공개 게시판·블로그에 등록된 실제 후기를 출처 링크와 함께 정리했습니다. 개인의 경험이며 모든 산모에게 동일하게 적용되지 않습니다.</p>
+          <a class="btn btn-outline btn-sm" id="review-cta" href="sms:01088924925">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+            <span>후기·상담 문자 보내기</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRAMS ============ -->
+    <section class="section section--white programs" id="programs" aria-labelledby="programs-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">프로그램</p>
+          <h2 id="programs-title">시기별 맞춤형 케어 프로그램</h2>
+          <p class="section-lead">임신 후반부터 산후 회복, 그리고 안전한 단유까지 — 시기에 맞춰 1:1로 설계합니다.</p>
+        </header>
+
+        <ol class="program-grid">
+          <li class="program-card">
+            <span class="program-num" aria-hidden="true">01</span>
+            <div class="program-icon" aria-hidden="true"><svg class="icon"><use href="#i-baby"></use></svg></div>
+            <h3>산전 및 산후 집중 케어</h3>
+            <p>37주 이후 산전 교육부터 출산 후 젖몸살 및 유선염 예방을 돕습니다.</p>
+          </li>
+          <li class="program-card">
+            <span class="program-num" aria-hidden="true">02</span>
+            <div class="program-icon" aria-hidden="true"><svg class="icon"><use href="#i-cal"></use></svg></div>
+            <h3>정기 유질 체크 및 상담</h3>
+            <p>아기의 성장 단계에 맞춰 가슴 상태를 점검하고 수유 상담을 진행합니다.</p>
+          </li>
+          <li class="program-card">
+            <span class="program-num" aria-hidden="true">03</span>
+            <div class="program-icon" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></div>
+            <h3>건강하고 안전한 단유 관리</h3>
+            <p>찌꺼기 없는 체계적인 프로그램을 통해 유방 트러블 없는 단유를 지원합니다.</p>
+          </li>
+        </ol>
+
+        <details class="brochure-details" id="brochure">
+          <summary>
+            <svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>
+            <span>안내 리플릿 크게 보기</span>
+            <small>시기별 프로그램 3종 · 차별화 포인트 · 예약 안내</small>
+          </summary>
+          <figure class="brochure-figure">
+            <a href="./assets/brochure.jpg" target="_blank" rel="noopener" aria-label="맘케어컨설팅 안내 리플릿 크게 보기">
+              <img src="./assets/brochure.jpg" alt="맘케어컨설팅 안내 리플릿 — 시기별 맞춤형 케어 프로그램 3종과 맘케어만의 3가지 차별화 포인트, 예약·위치 안내" width="1200" height="800" loading="lazy">
+            </a>
+            <figcaption>이미지를 누르면 새 창에서 크게 볼 수 있습니다</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
     <!-- ============ COMPARE / EXPERTISE ============ -->
-    <section class="section section--white compare" id="expertise" aria-labelledby="expertise-title">
+    <section class="section section--cream compare" id="expertise" aria-labelledby="expertise-title">
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">전문성</p>
@@ -255,52 +361,6 @@
       </div>
     </section>
 
-    <!-- ============ PROGRAMS ============ -->
-    <section class="section section--cream programs" id="programs" aria-labelledby="programs-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">프로그램</p>
-          <h2 id="programs-title">시기별 맞춤형 케어 프로그램</h2>
-          <p class="section-lead">임신 후반부터 산후 회복, 그리고 안전한 단유까지 — 시기에 맞춰 1:1로 설계합니다.</p>
-        </header>
-
-        <ol class="program-grid">
-          <li class="program-card">
-            <span class="program-num" aria-hidden="true">01</span>
-            <div class="program-icon" aria-hidden="true"><svg class="icon"><use href="#i-baby"></use></svg></div>
-            <h3>산전 및 산후 집중 케어</h3>
-            <p>37주 이후 산전 교육부터 출산 후 젖몸살 및 유선염 예방을 돕습니다.</p>
-          </li>
-          <li class="program-card">
-            <span class="program-num" aria-hidden="true">02</span>
-            <div class="program-icon" aria-hidden="true"><svg class="icon"><use href="#i-cal"></use></svg></div>
-            <h3>정기 유질 체크 및 상담</h3>
-            <p>아기의 성장 단계에 맞춰 가슴 상태를 점검하고 수유 상담을 진행합니다.</p>
-          </li>
-          <li class="program-card">
-            <span class="program-num" aria-hidden="true">03</span>
-            <div class="program-icon" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></div>
-            <h3>건강하고 안전한 단유 관리</h3>
-            <p>찌꺼기 없는 체계적인 프로그램을 통해 유방 트러블 없는 단유를 지원합니다.</p>
-          </li>
-        </ol>
-
-        <details class="brochure-details" id="brochure">
-          <summary>
-            <svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>
-            <span>안내 리플릿 크게 보기</span>
-            <small>시기별 프로그램 3종 · 차별화 포인트 · 예약 안내</small>
-          </summary>
-          <figure class="brochure-figure">
-            <a href="./assets/brochure.jpg" target="_blank" rel="noopener" aria-label="맘케어컨설팅 안내 리플릿 크게 보기">
-              <img src="./assets/brochure.jpg" alt="맘케어컨설팅 안내 리플릿 — 시기별 맞춤형 케어 프로그램 3종과 맘케어만의 3가지 차별화 포인트, 예약·위치 안내" width="1200" height="800" loading="lazy">
-            </a>
-            <figcaption>이미지를 누르면 새 창에서 크게 볼 수 있습니다</figcaption>
-          </figure>
-        </details>
-      </div>
-    </section>
-
     <!-- ============ DIFFERENTIATORS ============ -->
     <section class="section section--dark diff" aria-labelledby="diff-title">
       <div class="container">
@@ -329,41 +389,8 @@
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section section--white about" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="about-visual">
-          <div class="crest" aria-hidden="true">
-            <div class="crest-ring"></div>
-            <img class="crest-mark" src="./assets/logo-icon.png" alt="" width="311" height="412">
-            <span class="crest-ribbon">IBCLC</span>
-          </div>
-        </div>
-
-        <div class="about-body">
-          <p class="eyebrow">전문가 소개</p>
-          <h2 id="about-title">구민진 컨설턴트 <span class="about-ibclc">· IBCLC</span></h2>
-          <p class="about-role">간호사(RN) · 국제인증 모유수유전문가(IBCLC)</p>
-
-          <ul class="cred-list">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>간호사 면허 보유</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>국제인증 모유수유전문가(IBCLC)</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>세인트마리여성병원 모유수유 전문가 활동</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>산모교실 특강 강사</li>
-          </ul>
-
-          <blockquote class="philosophy">
-            <svg class="icon philosophy-mark" aria-hidden="true"><use href="#i-quote"></use></svg>
-            <p>“내가 행복해야 아이도 행복하다”</p>
-          </blockquote>
-
-          <p class="about-text">간호사로서의 임상 경험과 국제 인증(IBCLC) 전문성을 바탕으로, 산모의 유방 상태와 아기의 수유 구조를 함께 살피고 1:1로 직접 케어합니다.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ ACTIVITIES ============ -->
-    <section class="section section--cream activities" id="activities" aria-labelledby="activities-title">
+    <section class="section section--white activities" id="activities" aria-labelledby="activities-title">
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">활동 아카이브</p>
@@ -379,31 +406,8 @@
       </div>
     </section>
 
-    <!-- ============ REVIEWS (산모 후기) ============ -->
-    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">산모 후기</p>
-          <h2 id="reviews-title">산모님이 남겨주신 이야기</h2>
-          <p class="section-lead">세인트마리여성병원 칭찬 게시판과 공개 블로그에 남겨진 실제 후기를 출처와 함께 모았습니다.</p>
-        </header>
-
-        <div class="review-grid" id="review-list" aria-live="polite">
-          <p class="list-status">산모 후기를 불러오는 중입니다…</p>
-        </div>
-
-        <div class="review-foot">
-          <p class="review-note" id="reviews-note">공개 게시판·블로그에 등록된 실제 후기를 출처 링크와 함께 정리했습니다. 개인의 경험이며 모든 산모에게 동일하게 적용되지 않습니다.</p>
-          <a class="btn btn-outline btn-sm" id="review-cta" href="sms:01088924925">
-            <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
-            <span>후기·상담 문자 보내기</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ FAQ ============ -->
-    <section class="section section--white faq" id="faq" aria-labelledby="faq-title">
+    <section class="section section--cream faq" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">모유수유 Q&amp;A</p>
@@ -423,7 +427,7 @@
     </section>
 
     <!-- ============ BOOKING · LOCATION (merged) ============ -->
-    <section class="section section--cream booking" id="booking" aria-labelledby="booking-title">
+    <section class="section section--white booking" id="booking" aria-labelledby="booking-title">
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">예약 · 오시는 길</p>
@@ -593,6 +597,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- ============ FOOTER ============ -->

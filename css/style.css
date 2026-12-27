@@ -580,6 +580,53 @@ ol, ul {
   overflow: hidden;
 }
 
+/* --------------------------------------------------------------------------
+   v1.2.2 trust-first band alternation
+   Hero(cream) → 소개(white) → 후기(cream) → 프로그램(white) → 전문성(cream)
+   → 차별점(dark) → 활동(white) → Q&A(cream) → 예약·오시는 길(white)
+   흰 섹션의 카드는 크림색 카드로, 크림 섹션의 카드는 아이보리로 올린다.
+   -------------------------------------------------------------------------- */
+.section--white .program-card,
+.section--white .brochure-details,
+.section--white .activity-card,
+.section--white .media-card,
+.section--white .empty-state,
+.section--white .sms-card,
+.section--white .location-card,
+.section--white .booking-flow,
+.section--white .hours-box,
+.section--white .chip:not([aria-pressed="true"]) {
+  background: var(--cream);
+  border-color: rgba(158, 75, 32, 0.18);
+}
+
+.section--white .sms-card .field input,
+.section--white .sms-card .field select,
+.section--white .sms-card .field input:focus,
+.section--white .sms-card .field select:focus,
+.section--white .sms-card .sms-preview,
+.section--white .location-card .address-box {
+  background: var(--ivory);
+}
+
+.section--white .chip:not([aria-pressed="true"]):hover {
+  border-color: var(--terracotta);
+}
+
+.section--cream .faq-item {
+  background: var(--ivory);
+}
+
+.section--cream .faq-item.open {
+  border-color: rgba(158, 75, 32, 0.42);
+  box-shadow: var(--shadow);
+}
+
+.section--cream .disclaimer {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+}
+
 .section head {
   display: block;
 }
@@ -657,7 +704,7 @@ ol, ul {
 }
 
 .compare-card--general {
-  background: var(--linen);
+  background: #EFE3D2;
   border: 1px solid rgba(107, 91, 82, 0.14);
   color: var(--muted);
 }
@@ -1000,15 +1047,17 @@ ol, ul {
 
 .about-visual {
   display: grid;
-  place-items: center;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
 }
 
 .crest {
+  --crest-size: min(260px, 68vw);
   position: relative;
-  display: grid;
-  place-items: center;
-  width: min(260px, 68vw);
-  aspect-ratio: 1;
+  width: var(--crest-size);
+  height: var(--crest-size);
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 28%, #fff 0%, var(--tint) 78%);
   border: 1px solid rgba(158, 75, 32, 0.15);
@@ -1020,12 +1069,20 @@ ol, ul {
   inset: 10px;
   border-radius: 50%;
   border: 1.5px dashed rgba(158, 75, 32, 0.28);
+  pointer-events: none;
 }
 
+/* 원본 로고(311×412) 비율 그대로 — 절대 크기 기준이라 프레임이 늘어나지 않음 */
 .crest-mark {
-  position: relative;
-  height: 56%;
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 65%;
   width: auto;
+  max-width: 76%;
+  aspect-ratio: 311 / 412;
+  object-fit: contain;
 }
 
 .crest-ribbon {
@@ -1043,6 +1100,24 @@ ol, ul {
   letter-spacing: 0.12em;
   line-height: 1.3;
   box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.crest-caption {
+  max-width: 330px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.68;
+  word-break: keep-all;
+}
+
+.crest-caption-title {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--espresso);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .about-body h2 {
@@ -1556,7 +1631,7 @@ ol, ul {
    Reviews (산모 후기)
    ========================================================================== */
 .reviews {
-  background: linear-gradient(180deg, #FFFDF9 0%, #F8EDE3 100%);
+  background: var(--cream);
 }
 
 .review-grid {
