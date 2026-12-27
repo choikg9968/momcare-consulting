@@ -1,45 +1,49 @@
 /* ==========================================================================
-   맘케어컨설팅 — Service Worker
-   - 정적 자산: cache-first (+ 런타임 캐시)
-   - HTML(navigation) / data/*.json: network-first → 오프라인 시 캐시 fallback
-     (activities.json · reviews.json · faq.json에 새 항목을 추가하면 즉시 반영되도록)
+   맘케어컨설팅 — Service Worker (momcare-v1.2.3)
+   - HTML / CSS / JS / data JSON: network-first (no-cache 재검증)
+     → 온라인이면 항상 최신 파일을 받고, 오프라인일 때만 캐시로 fallback
+     (모바일 Chrome이 옛 CSS/JS를 붙잡지 않도록)
+   - 이미지·폰트 등 정적 자산: cache-first (+ 런타임 캐시)
+   - install: 새 캐시 준비 후 self.skipWaiting()
+   - activate: 이전 이름의 캐시 전부 삭제 + self.clients.claim()
    ========================================================================== */
-const VERSION = 'momcare-v1.2.2';
+const VERSION = 'momcare-v1.2.3';
 const CACHE = 'momcare-static-' + VERSION;
 const FONT_CACHE = 'momcare-fonts-v1';
+const Q = '?v=1.2.3';
 
 const CORE = [
   './',
   './index.html',
-  './css/style.css',
-  './js/app.js',
+  './css/style.css' + Q,
+  './js/app.js' + Q,
   './data/activities.json',
   './data/reviews.json',
   './data/faq.json',
   './manifest.webmanifest',
-  './assets/logo-icon.png',
-  './assets/logo-wordmark.png',
-  './assets/logo-wordmark-large.png',
-  './assets/logo-wordmark-light.png',
-  './assets/logo-full.png',
-  './assets/hero-illustration.jpg',
-  './assets/brochure.jpg',
-  './assets/og-image.jpg',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/icon-maskable-512.png',
-  './assets/apple-touch-icon.png',
-  './assets/favicon.png',
-  './assets/favicon-32.png'
+  './assets/logo-lockup.png' + Q,
+  './assets/logo-lockup-full.jpg' + Q,
+  './assets/logo-lockup-light.png' + Q,
+  './assets/hero-illustration.jpg' + Q,
+  './assets/brochure.jpg' + Q,
+  './assets/og-image.jpg' + Q,
+  './assets/icon-192.png' + Q,
+  './assets/icon-512.png' + Q,
+  './assets/icon-maskable-512.png' + Q,
+  './assets/apple-touch-icon.png' + Q,
+  './assets/favicon.png' + Q,
+  './assets/favicon-32.png' + Q
 ];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(CORE).catch(function (err) {
-        // one missing optional file should not break install
-        console.warn('[SW] precache warning:', err);
-      });
+      // no-cache 로 받아 HTTP 캐시의 옛 사본이 새 캐시에 들어가지 않게 한다
+      return Promise.all(CORE.map(function (url) {
+        return fetch(new Request(url, { cache: 'no-cache' })).then(function (res) {
+          if (res && res.ok) return cache.put(url, res);
+        }).catch(function () { /* one missing optional file should not break install */ });
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -79,10 +83,10 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // HTML navigation → network-first, offline fallback to cached page
+  // HTML navigation → network-first (no-cache), offline fallback to cached page
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
         const copy = res.clone();
         caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
         return res;
@@ -95,12 +99,16 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // Data JSON → network-first so updated activities/FAQ appear right away
-  if (url.pathname.endsWith('.json')) {
+  const path = url.pathname;
+
+  // CSS / JS / data JSON → network-first so updates land immediately
+  if (/\.(css|js|json|webmanifest)$/.test(path)) {
     event.respondWith(
-      fetch(req).then(function (res) {
-        const copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        }
         return res;
       }).catch(function () {
         return caches.match(req, { ignoreSearch: true }).then(function (hit) {
@@ -111,7 +119,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // Static assets → cache-first, fill cache on miss
+  // Static assets (images, icons) → cache-first, fill cache on miss
   event.respondWith(
     caches.match(req).then(function (hit) {
       if (hit) return hit;

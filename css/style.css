@@ -266,18 +266,14 @@ ol, ul {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   text-decoration: none;
   flex: none;
 }
 
-.brand-icon {
-  height: 44px;
-  width: auto;
-}
-
-.brand-wordmark {
-  height: 34px;
+/* 헤더 로즈골드 락업(엠블럼 + 워드마크) — 배경 투명 PNG, 원본 비율 773:417 그대로 */
+.brand-lockup {
+  display: block;
+  height: 58px;
   width: auto;
 }
 
@@ -1052,44 +1048,32 @@ ol, ul {
   text-align: center;
 }
 
-.crest {
-  --crest-size: min(260px, 68vw);
+/* 소개 섹션 로즈골드 풀 락업 카드 — 원본 비율(960:520) 그대로, 둥근 직사각형 프레임 */
+.logo-card {
   position: relative;
-  width: var(--crest-size);
-  height: var(--crest-size);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, #fff 0%, var(--tint) 78%);
-  border: 1px solid rgba(158, 75, 32, 0.15);
-  box-shadow: 0 26px 54px rgba(158, 75, 32, 0.16);
+  width: 100%;
+  max-width: 360px;
+  margin: 0;
+  border-radius: 18px;
+  background: #F6EFE2;
+  border: 1px solid rgba(158, 75, 32, 0.16);
+  box-shadow: 0 24px 48px rgba(94, 44, 18, 0.14), 0 2px 6px rgba(94, 44, 18, 0.06);
 }
 
-.crest-ring {
-  position: absolute;
-  inset: 10px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(158, 75, 32, 0.28);
-  pointer-events: none;
+.logo-lockup-full {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 520;
+  border-radius: 17px;
+  object-fit: cover;
 }
 
-/* 원본 로고(311×412) 비율 그대로 — 절대 크기 기준이라 프레임이 늘어나지 않음 */
-.crest-mark {
+.logo-card-badge {
   position: absolute;
-  top: 12%;
+  bottom: 0;
   left: 50%;
-  transform: translateX(-50%);
-  height: 65%;
-  width: auto;
-  max-width: 76%;
-  aspect-ratio: 311 / 412;
-  object-fit: contain;
-}
-
-.crest-ribbon {
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, 50%);
   padding: 5px 16px;
   border-radius: 999px;
   border: 3px solid #fff;
@@ -1103,15 +1087,16 @@ ol, ul {
   white-space: nowrap;
 }
 
-.crest-caption {
-  max-width: 330px;
+.logo-caption {
+  max-width: 360px;
+  margin-top: 16px;
   color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.68;
   word-break: keep-all;
 }
 
-.crest-caption-title {
+.logo-caption-title {
   display: block;
   margin-bottom: 4px;
   color: var(--espresso);
@@ -2341,9 +2326,10 @@ ol, ul {
 }
 
 .footer-logo {
-  height: 40px;
+  display: block;
+  height: 60px;
   width: auto;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .footer-brand p {
@@ -2709,12 +2695,12 @@ ol, ul {
     gap: 6px;
   }
 
-  .brand-icon {
-    height: 34px;
+  .brand-lockup {
+    height: 48px;
   }
 
-  .brand-wordmark {
-    height: 27px;
+  .footer-logo {
+    height: 56px;
   }
 
   .header-call {

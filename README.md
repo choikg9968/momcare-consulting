@@ -28,6 +28,18 @@
 
 ## 변경 이력
 
+- **v1.2.3 (2026-12-27) — 로즈골드 포일 로고로 전체 교체 · 모바일 캐시 갱신 강화**
+  - 새 로즈골드/코퍼 포일 로고 원본(`1955…jpg`, 1408×768)에서 자산 파생
+    - `assets/logo-lockup-full.jpg` (960×520, 원본 리넨 질감·비율 그대로) — 전문가 소개 섹션 카드
+    - `assets/logo-lockup.png` (773×417, 투명 PNG) — 헤더 락업(엠블럼 + 워드마크)
+    - `assets/logo-lockup-light.png` (773×417, 투명, 로즈골드→샴페인 크림) — 에스프레소 푸터용 밝은 락업
+    - `assets/icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `apple-touch-icon.png` · `favicon.png` · `favicon-32.png` — 리넨 배경 위 엠블럼
+    - `assets/og-image.jpg` (1200×630) — 새 락업 + 구민진 컨설턴트 자격/위치 문구
+  - 전문가 소개 섹션: 늘어나던 타원형 `.crest` 프레임 제거 → 원본 비율(960:520) 그대로의 둥근 직사각형 `18px` 카드(`max-width: 360px`), `IBCLC` 배지를 카드 하단 경계 중앙에 배치, 의미 설명 캡션 유지
+  - 헤더: 기존 아이콘 + 워드마크 2장 → 투명 락업 1장(데스크톱 58px / 모바일 48px), 푸터: 56px 밝은 락업
+  - 이전 로고 파일(`logo-icon.png` · `logo-wordmark*.png` · `logo-full.png`) 삭제
+  - **모바일 Chrome 옛 CSS 캐시 문제 해결**: `css/style.css?v=1.2.3` · `js/app.js?v=1.2.3` · 로고/아이콘 URL에 `?v=1.2.3` 부여, Service Worker `momcare-v1.2.3`에서 HTML·CSS·JS·JSON을 **network-first**(`cache: 'no-cache'`)로 전환, `skipWaiting()` + 이전 캐시 전부 삭제 + `clients.claim()`
+
 - **v1.2.2 (2026-12-27) — 로고 원본 비율 복원 · 로고 의미 설명 · 섹션 순서 개편(신뢰 우선 흐름)**
   - 전문가 소개 로고 프레임: 그리드 내용 높이 때문에 세로로 늘어나던 타원(260×343.8)을 정원(1:1, 260×260)으로 고정 — 로고 원본(311×412) 비율 그대로(`object-fit: contain`, 절대 배치)
   - `IBCLC` 배지가 로고 선과 겹치지 않게 프레임 아래 가장자리에 배치, 헤더·푸터 로고 비율도 전수 검증
