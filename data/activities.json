@@ -1,0 +1,31 @@
+{
+  "categories": ["특강·산모교실", "교육·상담", "병원 활동"],
+  "note": "추가 특강·상담·언론·사진 자료는 data/activities.json에 계속 추가됩니다.",
+  "items": [
+    {
+      "id": "lecture-2025-06-suwon-moms-story",
+      "date": "2025.06",
+      "category": "특강·산모교실",
+      "title": "수원 맘스스토리 산모교실 전문가 특강",
+      "subtitle": "주제: 「모유수유, 진실 혹은 거짓」",
+      "place": "AK플라자 수원 6층 AK아트홀",
+      "affiliation": "세인트마리여성병원 모유수유 전문가",
+      "summary": "산모 70여 명 대상 60분 모유수유 핵심 오해 바로잡기 강의 및 실시간 Q&A 진행 (가슴 크기·함몰유두·젖몸살·약물·식단·단유)",
+      "link": {
+        "label": "후기 원문 보기",
+        "url": "https://m.blog.naver.com/PostView.naver?blogId=zlak12345&logNo=223913499866"
+      }
+    },
+    {
+      "id": "hospital-saintmary-activity",
+      "date": "임상·교육 활동",
+      "category": "병원 활동",
+      "title": "세인트마리여성병원 모유수유 전문가 활동",
+      "subtitle": "",
+      "place": "",
+      "affiliation": "",
+      "summary": "임산부 및 산모 대상 모유수유 자세·방법 지도 및 수유 고민 상담 활동 (상세 활동 기록·사진 순차 업데이트 예정)",
+      "link": null
+    }
+  ]
+}

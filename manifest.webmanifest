@@ -1,0 +1,35 @@
+{
+  "name": "맘케어컨설팅 모유수유센터",
+  "short_name": "맘케어컨설팅",
+  "description": "간호사 · 국제인증 모유수유전문가(IBCLC) 구민진이 1:1로 직접 돌보는 맞춤 모유수유 센터 · 분당차여성병원 6F · 100% 예약제",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF5EC",
+  "theme_color": "#9E4B20",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
