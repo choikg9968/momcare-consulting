@@ -133,6 +133,7 @@
 
   /* ==========================================================================
      활동 내용 아카이브 — 강연·교육 / 수상·경력 / 동영상 / Shorts
+     (구민진 컨설턴트 본인 활동으로 확인된 기록만)
      ========================================================================== */
   var activityFilters = $('#activity-filters');
   var activityList = $('#activity-list');
@@ -144,7 +145,7 @@
   var SHORTS_CAT = 'Shorts';
   var activityVideoNote = '';
   var activityShortsNote = '';
-  var MEDIA_FLAG_DEFAULT = '참고 영상 · 출연 확인 중';
+  var MEDIA_FLAG_DEFAULT = '구민진 컨설턴트 출연';
 
   function renderActivityChips() {
     if (!activityFilters) return;
@@ -176,6 +177,7 @@
     children.push(el('h3', { class: 'activity-title', text: item.title || '' }));
     if (item.subtitle) children.push(el('p', { class: 'activity-subtitle', text: item.subtitle }));
     if (item.summary) children.push(el('p', { class: 'activity-summary', text: item.summary }));
+    if (item.note) children.push(el('p', { class: 'activity-note', text: item.note }));
 
     var meta = [];
     if (item.place) meta.push(el('span', {}, [svgIcon('i-pin'), item.place]));
@@ -269,6 +271,7 @@
       el('h3', { class: 'short-title' }, [
         el('a', { href: url, target: '_blank', rel: 'noopener', text: item.title || '' })
       ]),
+      item.views ? el('span', { class: 'media-meta media-flag--sm', text: '조회 ' + item.views }) : null,
       el('span', { class: 'media-flag media-flag--sm', text: flag })
     ]);
   }
@@ -306,7 +309,7 @@
     cards.forEach(function (item) { activityList.append(buildActivityCard(item)); });
 
     if (videos.length) {
-      activityList.append(buildArchiveSubhead('유튜브 · 모유수유 영상', activityVideoNote));
+      activityList.append(buildArchiveSubhead('유튜브 · 구민진 컨설턴트가 직접 출연한 영상', activityVideoNote));
       var videoGrid = el('div', { class: 'video-grid' });
       videos.forEach(function (item) { videoGrid.append(buildVideoCard(item)); });
       activityList.append(videoGrid);

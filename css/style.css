@@ -1238,6 +1238,16 @@ ol, ul {
   line-height: 1.72;
 }
 
+.activity-note {
+  padding: 8px 12px;
+  background: var(--tint);
+  border-radius: 10px;
+  color: var(--terracotta);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
 .activity-meta {
   display: flex;
   flex-wrap: wrap;
