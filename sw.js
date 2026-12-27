@@ -4,7 +4,7 @@
    - HTML(navigation) / data/*.json: network-first → 오프라인 시 캐시 fallback
      (data/activities.json에 새 활동을 추가하면 즉시 반영되도록)
    ========================================================================== */
-const VERSION = 'momcare-v1.0.0';
+const VERSION = 'momcare-v1.1.0';
 const CACHE = 'momcare-static-' + VERSION;
 const FONT_CACHE = 'momcare-fonts-v1';
 
