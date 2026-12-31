@@ -640,6 +640,10 @@
         attributionControl: true
       }).setView([MAP_LAT, MAP_LNG], 16);
 
+      // 줌 버튼은 지도 왼쪽 아래로 — 위쪽에 뜨는 팝업(마커 위 234px)이
+      // 왼쪽 위 줌 버튼과 겹치지 않도록 (모든 폭 320~430px에서 안전)
+      if (map.zoomControl) map.zoomControl.setPosition('bottomleft');
+
       // Official OpenStreetMap tiles (keyless) + CSS pastel filter in style.css
       // — CartoDB Voyager now returns an "API KEY REQUIRED" placeholder without a key.
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {

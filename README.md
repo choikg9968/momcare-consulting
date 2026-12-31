@@ -28,6 +28,12 @@
 
 ## 변경 이력
 
+- **v1.2.7 (2026-12-31) — 후기 닉네임 마스킹·토스트/지도 팝업 UI 마감**
+  - **후기 닉네임 마스킹**: `data/reviews.json`의 네이버 카페 회원 닉네임 1건을 `토***` 형태로 마스킹(다른 후기의 공개 게시판·강의 후기 표기는 그대로 유지)
+  - **토스트 모양 마감**: 긴 문구 토스트가 `left: 50%` + shrink-to-fit 때문에 195px 폭에 갇혀 4줄 타원(`border-radius: 999px`)으로 뜨던 문제 수정 → `width: max-content` · `max-width: min(260px, calc(100% - 32px))` · `border-radius: 14px` · `word-break: keep-all`로 2줄 라운드 바로 표시
+  - **지도 줌 버튼 겹침 수정**: Leaflet 줌 컨트롤을 왼쪽 위 → 왼쪽 아래(`bottomleft`)로 이동해 마커 위 팝업과 겹치지 않게 정리(320~430px 모두 겹침 0, 닫기 X·마커 재열기 유지)
+  - `css/style.css?v=1.2.7` · `js/app.js?v=1.2.7` · 자산 URL `?v=1.2.7`, Service Worker `momcare-v1.2.7`
+
 - **v1.2.6 (2026-12-31) — QA P1/P2 버그·호환·경량화 패치**
   - **[P1] 모바일 메뉴 바깥 탭 닫기 수정**: `.nav-backdrop`을 `.site-header`(backdrop-filter로 fixed 자손의 containing block이 되던 곳) 안에서 빼내 `body` 직속으로 이동 → 390×844에서 백드롭이 화면 전체(헤더 아래~하단)를 덮고 바깥을 탭하면 메뉴가 닫힘
   - **[P1] 문자 `sms:` iOS 호환 + 클릭 피드백**: iOS/iPadOS는 `sms:<번호>&body=<본문>`, Android 등은 `sms:<번호>?body=<본문>`으로 생성. "문자로 보내기" 클릭 시 토스트로 `문자 앱으로 연결 중이에요. 안 열리면 '메시지 복사'를 이용해 주세요.` 안내
