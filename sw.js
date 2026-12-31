@@ -1,5 +1,5 @@
 /* ==========================================================================
-   맘케어컨설팅 — Service Worker (momcare-v1.2.5)
+   맘케어컨설팅 — Service Worker (momcare-v1.2.6)
    - HTML / CSS / JS / data JSON: network-first (no-cache 재검증)
      → 온라인이면 항상 최신 파일을 받고, 오프라인일 때만 캐시로 fallback
      (모바일 Chrome이 옛 CSS/JS를 붙잡지 않도록)
@@ -7,10 +7,10 @@
    - install: 새 캐시 준비 후 self.skipWaiting()
    - activate: 이전 이름의 캐시 전부 삭제 + self.clients.claim()
    ========================================================================== */
-const VERSION = 'momcare-v1.2.5';
+const VERSION = 'momcare-v1.2.6';
 const CACHE = 'momcare-static-' + VERSION;
 const FONT_CACHE = 'momcare-fonts-v1';
-const Q = '?v=1.2.5';
+const Q = '?v=1.2.6';
 
 const CORE = [
   './',
@@ -21,8 +21,10 @@ const CORE = [
   './data/reviews.json',
   './data/faq.json',
   './manifest.webmanifest',
+  './assets/logo-lockup.webp' + Q,
   './assets/logo-lockup.png' + Q,
   './assets/logo-lockup-full.jpg' + Q,
+  './assets/logo-lockup-light.webp' + Q,
   './assets/logo-lockup-light.png' + Q,
   './assets/hero-illustration.jpg' + Q,
   './assets/brochure.jpg' + Q,

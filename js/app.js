@@ -49,12 +49,12 @@
   /* ---------- toast ---------- */
   var toast = $('#toast');
   var toastTimer = null;
-  function showToast(message) {
+  function showToast(message, duration) {
     if (!toast) return;
     toast.textContent = message;
     toast.classList.add('show');
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () { toast.classList.remove('show'); }, 2400);
+    toastTimer = window.setTimeout(function () { toast.classList.remove('show'); }, duration || 2400);
   }
 
   /* ---------- copy to clipboard (with fallback) ---------- */
@@ -543,6 +543,21 @@
     return /^(목요일|일요일)/.test(value || '');
   }
 
+  /* iOS/iPadOS는 sms:<번호>&body=<본문>, Android 등은 sms:<번호>?body=<본문> */
+  function isIOSDevice() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    // iPadOS 13+는 Macintosh UA + 멀티터치로 iPad를 구분
+    return /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  }
+
+  function buildSmsHref(message) {
+    var body = encodeURIComponent(message);
+    return isIOSDevice()
+      ? 'sms:' + PHONE_TEL + '&body=' + body
+      : 'sms:' + PHONE_TEL + '?body=' + body;
+  }
+
   function buildSmsMessage() {
     var lines = ['[맘케어컨설팅 예약 문의]'];
     var program = smsProgram ? smsProgram.value : '';
@@ -561,7 +576,7 @@
   function updateSms() {
     var msg = buildSmsMessage();
     if (smsPreview) smsPreview.textContent = msg;
-    if (smsSend) smsSend.setAttribute('href', 'sms:' + PHONE_TEL + '?body=' + encodeURIComponent(msg));
+    if (smsSend) smsSend.setAttribute('href', buildSmsHref(msg));
 
     var closed = smsDay ? isClosedDay(smsDay.value) : false;
     if (smsDay) smsDay.classList.toggle('is-warn', closed);
@@ -583,6 +598,12 @@
       copyText(smsPreview.textContent).then(function (ok) {
         showToast(ok ? '예약 메시지가 복사되었습니다' : '복사에 실패했습니다. 길게 눌러 직접 복사해 주세요');
       });
+    });
+  }
+
+  if (smsSend) {
+    smsSend.addEventListener('click', function () {
+      showToast("문자 앱으로 연결 중이에요. 안 열리면 '메시지 복사'를 이용해 주세요.", 4000);
     });
   }
 
@@ -643,9 +664,9 @@
       }).addTo(map);
 
       marker.bindPopup('<strong>맘케어컨설팅</strong> · 분당차여성병원 6F', {
-        closeButton: false,
-        autoClose: false,
-        closeOnClick: false,
+        closeButton: true,
+        autoClose: true,
+        closeOnClick: true,
         autoPan: false
       });
       marker.openPopup();

@@ -17,7 +17,7 @@
 | `data/reviews.json` | 산모 후기 데이터 — 공개 게시판·블로그 후기 출처 링크 |
 | `data/faq.json` | 모유수유 Q&A 데이터 (9문항) |
 | `manifest.webmanifest` · `sw.js` | 설치형 PWA 매니페스트 · 오프라인 캐시 서비스 워커 |
-| `assets/` | 로고(투명 PNG), PWA 아이콘, 파비콘, OG 이미지, 안내 리플릿, 히어로 일러스트 |
+| `assets/` | 로고(투명 PNG·WebP), PWA 아이콘, 파비콘, OG 이미지, 안내 리플릿, 히어로 일러스트 |
 
 ## 운영 정보 (사이트 반영 내용)
 
@@ -27,6 +27,14 @@
 - **비용**: 전화·문자 문의 (사이트에 금액 미기재)
 
 ## 변경 이력
+
+- **v1.2.6 (2026-12-31) — QA P1/P2 버그·호환·경량화 패치**
+  - **[P1] 모바일 메뉴 바깥 탭 닫기 수정**: `.nav-backdrop`을 `.site-header`(backdrop-filter로 fixed 자손의 containing block이 되던 곳) 안에서 빼내 `body` 직속으로 이동 → 390×844에서 백드롭이 화면 전체(헤더 아래~하단)를 덮고 바깥을 탭하면 메뉴가 닫힘
+  - **[P1] 문자 `sms:` iOS 호환 + 클릭 피드백**: iOS/iPadOS는 `sms:<번호>&body=<본문>`, Android 등은 `sms:<번호>?body=<본문>`으로 생성. "문자로 보내기" 클릭 시 토스트로 `문자 앱으로 연결 중이에요. 안 열리면 '메시지 복사'를 이용해 주세요.` 안내
+  - **[P1] 입력값 비전송 안내**: 문자 예약 도우미 하단에 `입력하신 내용은 서버로 전송·저장되지 않고 문자 앱으로만 연결됩니다.` 한 줄 추가
+  - **[P2] 마감**: 미사용 preconnect `a.basemaps.cartocdn.com` → `tile.openstreetmap.org` 교체 · 앵커 이중 오프셋 해소(`scroll-margin-top` 제거, `scroll-padding-top`만 유지) · 지도 팝업 `closeButton`/`closeOnClick`/`autoClose` 허용(닫기 버튼 34px) · 원문보기 링크·푸터 전화·지도 줌 버튼 터치 타깃 확대(40px) · Service Worker `momcare-v1.2.6`
+  - **로고 경량화**: `logo-lockup.png`·`logo-lockup-light.png`를 773×417 → **400×216 손실 리사이즈**(표시 최대 58px×DPR3 = 174px 기준 선명도 유지 확인)하고 무손실 WebP를 병행(`<picture>`), 전송량 341KB → 약 99KB
+  - `css/style.css?v=1.2.6` · `js/app.js?v=1.2.6` · 자산 URL `?v=1.2.6`, Service Worker `momcare-v1.2.6`
 
 - **v1.2.5 (2026-12-27) — 전문성 비교표를 한 장으로 압축**
   - `#expertise`(왜 전문가에게 맡겨야 할까요?): 세로로 길게 쌓이던 카드 2장(일반 마사지 / 간호사·IBCLC 직접 케어) → **3열 비교표 한 장**으로 교체

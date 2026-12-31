@@ -64,6 +64,11 @@ img {
   display: block;
 }
 
+/* 로고 <picture> 래퍼 — 레이아웃에는 img만 있는 것처럼 */
+picture {
+  display: contents;
+}
+
 a {
   color: inherit;
 }
@@ -1342,18 +1347,21 @@ ol, ul {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 2px;
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid rgba(158, 75, 32, 0.35);
+  margin: -11px -4px -9px;
+  padding: 11px 4px;
   color: var(--terracotta);
   font-size: 0.92rem;
   font-weight: 700;
-  text-decoration: none;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: rgba(158, 75, 32, 0.35);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
 }
 
 .activity-link:hover {
   color: var(--terracotta-dark);
-  border-color: var(--terracotta-dark);
+  text-decoration-color: var(--terracotta-dark);
 }
 
 .activity-link .icon {
@@ -1723,22 +1731,25 @@ ol, ul {
 }
 
 .review-link {
-  margin-top: auto;
+  margin: auto -4px -9px;
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid rgba(158, 75, 32, 0.35);
+  padding: 11px 4px;
   color: var(--terracotta);
   font-size: 0.9rem;
   font-weight: 700;
-  text-decoration: none;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: rgba(158, 75, 32, 0.35);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
 }
 
 .review-link:hover {
   color: var(--terracotta-dark);
-  border-color: var(--terracotta-dark);
+  text-decoration-color: var(--terracotta-dark);
 }
 
 .review-link .icon {
@@ -1941,7 +1952,6 @@ ol, ul {
   border: 1px solid var(--line);
   border-radius: 26px;
   box-shadow: var(--shadow);
-  scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
 .card-head {
@@ -2117,6 +2127,24 @@ ol, ul {
   margin-top: 16px;
 }
 
+/* 입력값 비전송 안내 */
+.sms-privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.sms-privacy-note .icon {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--terracotta);
+}
+
 .address-box {
   display: flex;
   flex-direction: column;
@@ -2229,11 +2257,27 @@ ol, ul {
 }
 
 .mini-map .leaflet-popup-content {
-  margin: 9px 13px;
+  margin: 10px 36px 10px 14px;
   color: var(--espresso);
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.45;
+}
+
+/* 팝업 닫기 버튼 — 손가락으로 누를 수 있는 크기로 */
+.mini-map.leaflet-container a.leaflet-popup-close-button {
+  top: 3px;
+  right: 3px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--espresso);
+  font: 22px/34px Tahoma, Verdana, sans-serif;
+  text-decoration: none;
+}
+
+.mini-map.leaflet-container a.leaflet-popup-close-button:hover {
+  color: var(--terracotta);
 }
 
 .mini-map .leaflet-popup-tip {
@@ -2247,6 +2291,14 @@ ol, ul {
 
 .mini-map .leaflet-control-zoom a {
   color: var(--espresso);
+}
+
+/* 지도 확대/축소 버튼 터치 타겟 확대 (40×40) */
+.mini-map.leaflet-container .leaflet-control-zoom a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 20px;
 }
 
 .hours-box {
@@ -2365,6 +2417,9 @@ ol, ul {
 }
 
 .footer-info a {
+  display: inline-block;
+  margin: -10px -2px;
+  padding: 10px 2px;
   color: var(--peach);
   font-weight: 700;
   text-decoration: none;
